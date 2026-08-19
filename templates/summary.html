@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Summary - {{ event.name }}{% endblock %}
+
+{% block content %}
+    <h1>Summary — {{ event.name }}</h1>
+    <div class="summary-grid">
+        <div class="summary-box">
+            <h2>{{ summary.total_registered }}</h2>
+            <p>Total Registered</p>
+        </div>
+        <div class="summary-box">
+            <h2>{{ summary.confirmed }}</h2>
+            <p>Confirmed</p>
+        </div>
+        <div class="summary-box">
+            <h2>{{ summary.waitlisted }}</h2>
+            <p>Waitlisted</p>
+        </div>
+        <div class="summary-box">
+            <h2>
+                {% if summary.is_ticketed %}
+                    ₹{{ summary.revenue }}
+                {% else %}
+                    Free
+                {% endif %}
+            </h2>
+            <p>Revenue</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-secondary">Back to Event</a>
+{% endblock %}

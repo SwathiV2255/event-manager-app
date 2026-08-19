@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Attendees - {{ event.name }}{% endblock %}
+
+{% block content %}
+    <h1>Attendees for {{ event.name }}</h1>
+
+    <h2>Confirmed ({{ confirmed|length }})</h2>
+    {% if confirmed %}
+        <table class="attendee-table">
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>RSVP Time</th></tr>
+            {% for a in confirmed %}
+                <tr>
+                    <td>{{ a.name }}</td>
+                    <td>{{ a.email }}</td>
+                    <td>{{ a.phone or "-" }}</td>
+                    <td>{{ a.timestamp }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="empty-state">No confirmed attendees yet.</p>
+    {% endif %}
+
+    <h2>Waitlisted ({{ waitlisted|length }})</h2>
+    {% if waitlisted %}
+        <table class="attendee-table">
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>RSVP Time</th></tr>
+            {% for a in waitlisted %}
+                <tr>
+                    <td>{{ a.name }}</td>
+                    <td>{{ a.email }}</td>
+                    <td>{{ a.phone or "-" }}</td>
+                    <td>{{ a.timestamp }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="empty-state">No one on the waitlist.</p>
+    {% endif %}
+
+    <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-secondary">Back to Event</a>
+{% endblock %}

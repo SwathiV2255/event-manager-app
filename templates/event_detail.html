@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ event.name }}{% endblock %}
+
+{% block content %}
+    <div class="event-detail-card">
+        <h1>{{ event.name }}</h1>
+        <p>📅 <strong>Date:</strong> {{ event.date }}</p>
+        <p>📍 <strong>Venue:</strong> {{ event.venue }}</p>
+        <p>👥 <strong>Capacity:</strong> {{ event.capacity }} &nbsp; | &nbsp; <strong>Spots left:</strong> {{ spots_left }}</p>
+        {% if event.price and event.price > 0 %}
+            <p>🎟️ <strong>Price:</strong> ₹{{ event.price }}</p>
+        {% else %}
+            <p>🎟️ <strong>Free Event</strong></p>
+        {% endif %}
+        {% if event.description %}
+            <p>{{ event.description }}</p>
+        {% endif %}
+
+        <div class="card-actions">
+            <a href="{{ url_for('attendees_list', event_id=event.id) }}" class="btn btn-secondary">View Attendees</a>
+            <a href="{{ url_for('event_summary', event_id=event.id) }}" class="btn btn-secondary">View Summary</a>
+        </div>
+    </div>
+
+    <h2>RSVP for this Event</h2>
+    {% if spots_left <= 0 %}
+        <p class="notice">This event is full — new RSVPs will be added to the waitlist.</p>
+    {% endif %}
+    <form method="POST" action="{{ url_for('rsvp', event_id=event.id) }}" class="form-card">
+        <label for="name">Your Name *</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone">
+
+        <button type="submit" class="btn">RSVP Now</button>
+    </form>
+{% endblock %}

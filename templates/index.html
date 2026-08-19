@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Home - Event Manager{% endblock %}
+
+{% block content %}
+    <h1>Upcoming Events</h1>
+    {% if upcoming %}
+        <div class="event-grid">
+            {% for event in upcoming %}
+                <div class="event-card">
+                    <h3>{{ event.name }}</h3>
+                    <p>📅 {{ event.date }}</p>
+                    <p>📍 {{ event.venue }}</p>
+                    <p>👥 Capacity: {{ event.capacity }}</p>
+                    {% if event.price and event.price > 0 %}
+                        <p>🎟️ Price: ₹{{ event.price }}</p>
+                    {% else %}
+                        <p>🎟️ Free Event</p>
+                    {% endif %}
+                    <div class="card-actions">
+                        <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn">View / RSVP</a>
+                        <a href="{{ url_for('event_summary', event_id=event.id) }}" class="btn btn-secondary">Summary</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No upcoming events yet. <a href="{{ url_for('create_event') }}">Create one!</a></p>
+    {% endif %}
+
+    <h1>Past Events</h1>
+    {% if past %}
+        <div class="event-grid">
+            {% for event in past %}
+                <div class="event-card event-card-past">
+                    <h3>{{ event.name }}</h3>
+                    <p>📅 {{ event.date }}</p>
+                    <p>📍 {{ event.venue }}</p>
+                    <div class="card-actions">
+                        <a href="{{ url_for('attendees_list', event_id=event.id) }}" class="btn btn-secondary">Attendees</a>
+                        <a href="{{ url_for('event_summary', event_id=event.id) }}" class="btn btn-secondary">Summary</a>
+                        <a href="{{ url_for('feedback', event_id=event.id) }}" class="btn btn-secondary">Feedback</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No past events yet.</p>
+    {% endif %}
+{% endblock %}
