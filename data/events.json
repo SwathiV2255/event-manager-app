@@ -1,0 +1,29 @@
+[
+    {
+        "id": "b2a9f78f",
+        "name": "Tech fest 2026",
+        "date": "2026-08-31",
+        "venue": "college auditorium",
+        "capacity": 2,
+        "description": "",
+        "price": 0.0
+    },
+    {
+        "id": "a53122f8",
+        "name": "New year celebration",
+        "date": "2026-12-31",
+        "venue": "auditorium",
+        "capacity": 100,
+        "description": "",
+        "price": 200.0
+    },
+    {
+        "id": "ce883e68",
+        "name": "concert",
+        "date": "2026-08-25",
+        "venue": "kochi",
+        "capacity": 500,
+        "description": "",
+        "price": 500.0
+    }
+]
